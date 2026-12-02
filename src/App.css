@@ -11,98 +11,11 @@
   align-items: center;
 }
 
-.Bio-container,
 .Photos-container {
   width: 100%;
+  max-width: 576px;
   box-sizing: border-box;
   padding: 48px 19.2px 64px 19.2px;
-}
-
-.Bio-container {
-  max-width: 921.6px;
-}
-
-.Photos-container {
-  max-width: 576px;
-}
-
-.Bio-row {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 25.6px;
-}
-
-.Bio-left {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  flex: 1;
-  min-width: 0;
-}
-
-.profile-image-frame {
-  width: 374.4px;
-  aspect-ratio: 79 / 60;
-  overflow: hidden;
-  position: relative;
-  flex-shrink: 0;
-  margin-top: 8px;
-  box-shadow: 0 3.2px 11.2px rgba(0, 0, 0, 0.15);
-}
-
-.profile-image {
-  position: absolute;
-  width: 126.582%;
-  max-width: none;
-  top: -66.667%;
-  left: -16.4557%;
-}
-
-.App-title {
-  font-weight: 600;
-  font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
-  text-rendering: optimizeLegibility;
-  color: #111;
-  font-size: 2.6em;
-  margin: 0 0 19.2px 0;
-}
-
-.Bio-text {
-  font-family: "Lora", "Cambria", "Georgia", serif;
-  text-align: left;
-  color: #222;
-  font-size: 1.2em;
-  line-height: 1.75;
-  margin: 19.2px 0 25.6px 0;
-}
-
-.Bio-left .Bio-text:first-child {
-  margin-top: 0;
-}
-
-.Bio-inline-link {
-  color: #7a2f2f;
-  text-decoration: underline;
-}
-
-.App-icon-bar {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 4.8px;
-}
-
-.App-icon-link {
-  text-decoration: none;
-  color: #333;
-  padding: 6.4px;
-}
-
-.App-icon-link:hover {
-  color: #000;
 }
 
 .Photos-grid {
@@ -128,80 +41,214 @@
   text-align: left;
 }
 
-@media (max-width: 520px) {
-  .Bio-row {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 16px;
-  }
+/* ---------- Home: everything on one screen ----------
+   Sizes are in em and the page font scales with the window,
+   so the whole page fits without scrolling on desktop. */
 
-  .profile-image-frame {
-    width: 100%;
-    max-width: 374.4px;
-  }
+.Home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(11px, min(2vh, 1.15vw), 17px);
 }
 
-.Papers-section {
+.Home-main {
+  width: 100%;
+  max-width: 72em;
+  box-sizing: border-box;
+  padding: 2em 1.5em 1.5em 1.5em;
   text-align: left;
-  margin-top: 38.4px;
-  padding-top: 25.6px;
-  border-top: 1px solid #ddd;
 }
 
-.Papers-title {
+.Home-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2.5em;
+  align-items: start;
+}
+
+.Home-bio {
+  min-width: 0;
+}
+
+.Home-title {
+  font-weight: 600;
   font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
-  font-weight: 500;
+  text-rendering: optimizeLegibility;
   color: #111;
-  font-size: 1.9em;
-  margin: 0 0 16px 0;
+  font-size: 2.4em;
+  line-height: 1.15;
+  margin: 0 0 0.45em 0;
 }
 
-.Paper-item {
-  margin-bottom: 14.4px;
-}
-
-.Paper-title-text {
+.Home-text {
   font-family: "Lora", "Cambria", "Georgia", serif;
-  font-size: 1.2em;
-  color: #111;
-  margin: 0 0 3.2px 0;
+  color: #222;
+  font-size: 1.15em;
+  line-height: 1.6;
+  margin: 0 0 0.8em 0;
 }
 
-.Paper-meta {
-  font-family: "Lora", "Cambria", "Georgia", serif;
-  font-size: 1.2em;
-  color: #666;
-  margin: 0;
+.Bio-inline-link {
+  color: #7a2f2f;
+  text-decoration: underline;
 }
 
-.Button-row {
+.Home-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 9.6px;
-  margin: 25.6px 0 9.6px 0;
+  align-items: center;
+  gap: 0.65em;
+  margin-top: 1.2em;
+}
+
+.Home-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  margin-left: 0.6em;
+}
+
+.App-icon-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #333;
+  padding: 0.3em;
+}
+
+.App-icon-link:hover {
+  color: #000;
+}
+
+.App-icon-link svg:not(.App-imdb-icon) {
+  font-size: 1.9em;
+}
+
+.App-imdb-icon {
+  display: block;
+  height: 1.55em;
+  width: auto;
+}
+
+.App-logo-icon {
+  display: block;
+  height: 1.55em;
+  width: auto;
 }
 
 .Scholar-button {
   display: inline-flex;
   align-items: center;
-  gap: 3.52px;
-  padding: 5.28px 11.44px;
+  gap: 0.3em;
+  padding: 0.35em 0.8em;
   border: 1px solid #333;
   border-radius: 999px;
   color: #333;
   font-family: "Lora", "Cambria", "Georgia", serif;
-  font-size: 0.92em;
+  font-size: 0.95em;
   text-decoration: none;
 }
 
 .Scholar-button svg {
-  width: 12.32px;
-  height: 12.32px;
+  width: 0.9em;
+  height: 0.9em;
 }
 
 .Scholar-button:hover {
   background: #333;
   color: #faf9f6;
+}
+
+.profile-image-frame {
+  width: 21em;
+  aspect-ratio: 79 / 60;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 0.5em;
+  box-shadow: 0 3.2px 11.2px rgba(0, 0, 0, 0.15);
+}
+
+.profile-image {
+  position: absolute;
+  width: 126.582%;
+  max-width: none;
+  top: -66.667%;
+  left: -16.4557%;
+}
+
+.Home-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5em;
+  margin-top: 1.8em;
+  padding-top: 1.4em;
+  border-top: 1px solid #ddd;
+}
+
+.Home-list-title {
+  font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
+  font-weight: 500;
+  color: #111;
+  font-size: 1.5em;
+  line-height: 1.2;
+  margin: 0 0 0.5em 0;
+}
+
+.Home-list-item {
+  margin-bottom: 0.85em;
+}
+
+.Home-item-title {
+  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-size: 1.05em;
+  line-height: 1.35;
+  color: #111;
+  margin: 0 0 0.15em 0;
+}
+
+.Home-item-meta {
+  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-size: 0.95em;
+  line-height: 1.4;
+  color: #666;
+  margin: 0;
+}
+
+/* Desktop: lock the home page to the window, no scrolling. */
+@media (min-width: 900px) and (min-height: 560px) {
+  .Home-page {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* Phones and narrow windows: normal stacked layout that scrolls. */
+@media (max-width: 899px) {
+  .Home-page {
+    font-size: 14.4px;
+  }
+
+  .Home-top {
+    grid-template-columns: 1fr;
+    gap: 1.2em;
+  }
+
+  .profile-image-frame {
+    grid-row: 1;
+    width: 100%;
+    max-width: 26em;
+    margin-top: 0;
+  }
+
+  .Home-bottom {
+    grid-template-columns: 1fr;
+    gap: 1.2em;
+  }
 }
 
 .Blog-container {
@@ -326,6 +373,3 @@
   color: #111;
 }
 
-.App-imdb-icon {
-  display: block;
-}
