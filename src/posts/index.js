@@ -1,0 +1,30 @@
+import noWhiteCollarJobsLost from './no-white-collar-jobs-lost';
+
+// To add a post: create a file in this folder that exports
+// { slug, title, date, summary, draft?, body }, where body is markdown,
+// then add it to this list.
+//
+// Posts with `draft: true` show up under `npm start` but are left out of
+// the production build, so you can preview before publishing.
+const allPosts = [
+  noWhiteCollarJobsLost,
+];
+
+const showDrafts = process.env.NODE_ENV !== 'production';
+
+export const posts = allPosts
+    .filter((post) => showDrafts || !post.draft)
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+export function getPost(slug) {
+  return posts.find((post) => post.slug === slug);
+}
+
+export function formatDate(isoDate) {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}

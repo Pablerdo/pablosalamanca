@@ -100,6 +100,12 @@ export default function Home() {
                 <a className='App-icon-link' target='_blank' href='https://twitter.com/pablosalaman' rel='noreferrer'>
                   <TwitterIcon fontSize={"large"} />
                 </a>
+                <a className='App-icon-link' target='_blank' href='https://www.imdb.com/name/nm19158217/' rel='noreferrer' aria-label='IMDb'>
+                  <svg className="App-imdb-icon" viewBox="0 0 56 28" height="28" role="img" aria-hidden="true">
+                    <rect width="56" height="28" rx="4" fill="currentColor" />
+                    <text x="28" y="20" textAnchor="middle" fill="#faf9f6" fontFamily="Impact, 'Arial Black', Arial, sans-serif" fontSize="17" fontWeight="900" letterSpacing="-0.3">IMDb</text>
+                  </svg>
+                </a>
               </div>
             </div>
 
@@ -136,6 +142,37 @@ export default function Home() {
                 </a>
               </p>
               <p className="Paper-meta">K.H. Lin, Z. Liu, P. Salamanca, Y. Kant, R. Burgert, Y. Xu, K. Namekata, Y. Zhao, et al. — CVPR 2026</p>
+            </div>
+          </div>
+
+          <div className="Papers-section">
+            <h2 className="Papers-title">Press</h2>
+
+            <div className="Paper-item">
+              <p className="Paper-title-text">
+                <a className="Bio-inline-link" href="https://thelaglobe.com/future-gen-2026" target="_blank" rel="noreferrer">
+                  Future-Gen 2026: The 10 Names Shaping AI Filmmaking
+                </a>
+              </p>
+              <p className="Paper-meta">The LA Globe — November 2026</p>
+            </div>
+
+            <div className="Paper-item">
+              <p className="Paper-title-text">
+                <a className="Bio-inline-link" href="https://www.infinita.cl/programas/planeta-infinita/2026/09/09/planeta-infinita-22-de-agosto-del-2026.html" target="_blank" rel="noreferrer">
+                  Interview on Planeta Infinita
+                </a>
+              </p>
+              <p className="Paper-meta">Radio Infinita (Chile) — August 2026 · starts at 35:33</p>
+            </div>
+
+            <div className="Paper-item">
+              <p className="Paper-title-text">
+                <a className="Bio-inline-link" href="https://digital.elmercurio.com/2026/08/12/C/BV4LTNE4" target="_blank" rel="noreferrer">
+                  El Mercurio
+                </a>
+              </p>
+              <p className="Paper-meta">El Mercurio (Chile), front page and Espectáculos — August 2026</p>
             </div>
           </div>
         </div>

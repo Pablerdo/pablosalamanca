@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import './Nav.css';
+import { posts } from '../posts';
 
 export default function Nav() {
   return (
@@ -10,6 +11,11 @@ export default function Nav() {
         <NavLink to="/photos" className={({ isActive }) => 'Site-nav-link' + (isActive ? ' active' : '')}>
           Photos
         </NavLink>
+        {posts.length > 0 && (
+            <NavLink to="/blog" className={({ isActive }) => 'Site-nav-link' + (isActive ? ' active' : '')}>
+              Blog
+            </NavLink>
+        )}
       </nav>
   );
 }
