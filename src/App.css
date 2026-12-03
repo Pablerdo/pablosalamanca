@@ -50,7 +50,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: clamp(11px, min(2vh, 1.15vw), 17px);
+  font-size: clamp(11px, min(1.88vh, 1.15vw), 17px);
 }
 
 .Home-main {
@@ -215,6 +215,35 @@
   line-height: 1.4;
   color: #666;
   margin: 0;
+}
+
+.Home-item-meta-link {
+  color: #666;
+  text-decoration: underline;
+}
+
+.Home-item-meta-link:hover {
+  color: #7a2f2f;
+}
+
+.Home-thumbs {
+  display: flex;
+  gap: 0.5em;
+  margin: 0.35em 0 0.4em 0;
+}
+
+.Home-thumb img {
+  display: block;
+  height: 6.3em;
+  width: auto;
+  border: 1px solid #ddd;
+  box-shadow: 0 1.6px 5.6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.Home-thumb:hover img {
+  transform: translateY(-2px);
+  box-shadow: 0 3.2px 11.2px rgba(0, 0, 0, 0.2);
 }
 
 /* Desktop: lock the home page to the window, no scrolling. */

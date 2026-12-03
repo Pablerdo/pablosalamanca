@@ -39,9 +39,24 @@ const press = [
     meta: 'Radio Infinita (Chile) — August 2026 · starts at 35:33',
   },
   {
-    title: 'El Mercurio',
-    href: 'https://digital.elmercurio.com/2026/08/12/C/BV4LTNE4',
-    meta: 'El Mercurio (Chile), front page and Espectáculos — August 2026',
+    title: 'El chileno que trabaja en Hollywood uniendo el cine con la inteligencia artificial',
+    href: '/press/el-mercurio-2026-08-12-article.jpg',
+    meta: 'El Mercurio (Chile), front page — August 2026',
+    links: [
+      { label: 'original', href: 'https://digital.elmercurio.com/2026/08/12/C/BV4LTNE4' },
+    ],
+    thumbs: [
+      {
+        src: '/press/el-mercurio-2026-08-12-front-page-thumb.jpg',
+        href: '/press/el-mercurio-2026-08-12-front-page.jpg',
+        alt: 'El Mercurio front page, August 12, 2026',
+      },
+      {
+        src: '/press/el-mercurio-2026-08-12-article-thumb.jpg',
+        href: '/press/el-mercurio-2026-08-12-article.jpg',
+        alt: 'El Mercurio article, page C10',
+      },
+    ],
   },
 ];
 
@@ -62,7 +77,24 @@ function ItemList({ title, items }) {
               <p className="Home-item-title">
                 <ExternalLink href={item.href}>{item.title}</ExternalLink>
               </p>
-              <p className="Home-item-meta">{item.meta}</p>
+              {item.thumbs && (
+                  <div className="Home-thumbs">
+                    {item.thumbs.map((thumb) => (
+                        <ExternalLink className="Home-thumb" href={thumb.href} key={thumb.src}>
+                          <img src={thumb.src} alt={thumb.alt} />
+                        </ExternalLink>
+                    ))}
+                  </div>
+              )}
+              <p className="Home-item-meta">
+                {item.meta}
+                {item.links?.map((link) => (
+                    <span key={link.href}>
+                      {' · '}
+                      <ExternalLink className="Home-item-meta-link" href={link.href}>{link.label}</ExternalLink>
+                    </span>
+                ))}
+              </p>
             </div>
         ))}
       </section>
@@ -115,7 +147,7 @@ export default function Home() {
                   <ExternalLink className="App-icon-link" href="https://www.youtube.com/channel/UC8zVlsl3olsvZrFF8P1vGkw" aria-label="YouTube">
                     <YouTubeIcon />
                   </ExternalLink>
-                  <ExternalLink className="App-icon-link" href="https://twitter.com/pablosalaman" aria-label="Twitter">
+                  <ExternalLink className="App-icon-link" href="https://x.com/pablosalamancal" aria-label="X (Twitter)">
                     <TwitterIcon />
                   </ExternalLink>
                   <ExternalLink className="App-icon-link" href="https://www.imdb.com/name/nm19158217/" aria-label="IMDb">
