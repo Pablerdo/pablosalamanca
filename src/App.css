@@ -387,6 +387,52 @@
   color: #555;
 }
 
+.Blog-post-body .Blog-figure {
+  margin: 32px 0 36px 0;
+  padding: 22px 0 8px 0;
+  border-top: 1px solid #e4e0d8;
+  border-bottom: 1px solid #e4e0d8;
+}
+
+.Blog-post-body .Blog-figure-title {
+  font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
+  font-weight: 600;
+  font-size: 1.05em;
+  line-height: 1.3;
+  color: #111;
+  margin: 0 0 2px 0;
+}
+
+.Blog-post-body .Blog-figure-subtitle {
+  font-size: 0.8em;
+  line-height: 1.4;
+  color: #6f6a62;
+  margin: 0 0 22px 0;
+}
+
+.Blog-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  margin-bottom: 14px;
+}
+
+.Blog-figure-narrow {
+  display: none !important;
+  max-width: 420px;
+}
+
+@media (max-width: 560px) {
+  .Blog-figure-wide {
+    display: none !important;
+  }
+
+  .Blog-figure-narrow {
+    display: block !important;
+  }
+}
+
 .Blog-back-link {
   display: inline-block;
   margin-top: 25.6px;
