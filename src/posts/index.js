@@ -1,5 +1,7 @@
 import noWhiteCollarJobsLost from './no-white-collar-jobs-lost';
 import useOfKnowledgeInTheEnterprise from './use-of-knowledge-in-the-enterprise';
+import { marked } from 'marked';
+import { withFigures } from './figures';
 
 // To add a post: create a file in this folder that exports
 // { slug, title, date, summary, draft?, body }, where body is markdown,
@@ -29,4 +31,9 @@ export function formatDate(isoDate) {
     month: 'long',
     day: 'numeric',
   });
+}
+
+// Markdown body -> HTML, with {{figure:...}} markers swapped for their figures.
+export function renderBody(markdown) {
+  return marked.parse(withFigures(markdown.trim()));
 }

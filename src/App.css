@@ -448,3 +448,172 @@
   color: #111;
 }
 
+
+/* ---------- Local-only blog editor (npm start) ---------- */
+
+.Editor-open {
+  margin-left: 12px;
+  padding: 1px 10px;
+  border: 1px solid #7a2f2f;
+  border-radius: 999px;
+  background: none;
+  color: #7a2f2f;
+  font: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.Editor-open:hover {
+  background: #7a2f2f;
+  color: #fff;
+}
+
+.Editor {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 24px 40px 24px;
+  text-align: left;
+}
+
+.Editor-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  margin-bottom: 16px;
+  background: #faf9f6;
+  border-bottom: 1px solid #e4e0d8;
+  font-family: "Lora", "Cambria", "Georgia", serif;
+}
+
+.Editor-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f4e9e5;
+  color: #7a2f2f;
+  font-size: 0.85em;
+}
+
+.Editor-status {
+  flex: 1;
+  color: #6f6a62;
+  font-size: 0.9em;
+}
+
+.Editor-button {
+  padding: 6px 14px;
+  border: 1px solid #cfc9bd;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  cursor: pointer;
+}
+
+.Editor-button-primary {
+  border-color: #7a2f2f;
+  background: #7a2f2f;
+  color: #fff;
+}
+
+.Editor-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.Editor-shortcut {
+  margin-left: 4px;
+  opacity: 0.7;
+  font-size: 0.85em;
+}
+
+.Editor-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.Editor-source {
+  position: sticky;
+  top: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: calc(100vh - 96px);
+}
+
+.Editor-row {
+  display: flex;
+  gap: 12px;
+}
+
+.Editor-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-size: 0.85em;
+  color: #6f6a62;
+}
+
+.Editor-label-grow {
+  flex: 1;
+}
+
+.Editor-label-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.Editor-input,
+.Editor-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cfc9bd;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1a1a;
+  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-size: 15px;
+}
+
+.Editor-textarea {
+  flex: 1;
+  min-height: 0;
+  resize: none;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.Editor-input:focus,
+.Editor-textarea:focus {
+  outline: none;
+  border-color: #7a2f2f;
+}
+
+.Editor-hint {
+  margin: 0;
+  font-size: 0.8em;
+  color: #6f6a62;
+}
+
+.Editor-preview {
+  max-width: 656px;
+}
+
+@media (max-width: 900px) {
+  .Editor-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .Editor-source {
+    position: static;
+    height: 70vh;
+  }
+}

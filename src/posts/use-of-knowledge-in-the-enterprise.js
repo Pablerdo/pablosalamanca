@@ -1,5 +1,3 @@
-import knowledgeContinuum from './diagrams/knowledge-continuum';
-
 const post = {
   slug: 'use-of-knowledge-in-the-enterprise',
   title: 'The Use of Knowledge in the Enterprise',
@@ -30,15 +28,15 @@ There are two ways of instilling information into an *autoregressor*.
 1. Modifying its KV cache (i.e. giving it context)
 2. Modifying its weights. (i.e model training)
 
-Available skills, or tool calls, are only the antecedent to the modification of the KV cache.
+Available docs or tool calls belonging to the environment are only used after the *autoregressor* knows to look for them. This is typically done via an enterprise system prompt, or humans prompting to "search the docs". As such, let's focus away from the environment, and more towards the factors that allow it to load the right context from its environment.
 
 Thus, from the point of view of a given *autoregressor*, receiving a message from another *autoregressor* (i.e. "agent-to-agent communication"), and fine-tuning its weights are the same kind of act. Both inject information into it to improve its prior.
 
-Today, *autoregressors* mostly receive messages from humans (i.e. a prompt), but given that there are going to be order of magnitudes more *autoregressors* than humans, we can approximate most prompts to *autoregressors* as having come from other *autoregressors.*
+Today, *autoregressors* mostly receive messages from humans (i.e. a prompt), but given that there are going to be order of magnitudes more *autoregressors* than humans, we can approximate most prompts to *autoregressors* as coming from other *autoregressors.*
 
 The place I am going with this, is that **"agent-to-agent messaging" and "model fine-tuning" sit on the same continuum**.
 
-${knowledgeContinuum}
+{{figure:knowledge-continuum}}
 
 We can split this spectrum into four main points.
 
@@ -67,7 +65,7 @@ Conversely, what allows the increase of the 'rate of work' is an ever larger amo
 
 Instead, speed of work does not simplify the problem by pushing everything to one end of the spectrum. It pulls the two ends further apart. Facts get pushed harder into ephemeral context because they expire faster, while procedures get pulled harder into weights because they are executed far more often.
 
-At the same time, the cost of putting a piece of knowledge in the wrong place scales directly with volume. A stale fact trained into weights now gets repeated across thousands of concurrent *autoregressors*, and a stable procedure left in context gets paid for in tokens on every single run. As an enterprise hands more of its work to *autoregressors*, the gap between good allocation and bad allocation stops being a minor optimization and becomes a compounding advantage. Hence, the Allocator of knowledge grows more important with every step of AI adoption.
+The cost of putting a piece of knowledge in the wrong place scales directly with volume. A stale fact trained into weights now gets repeated across thousands of concurrent *autoregressors*, and a stable procedure left in context gets paid for in tokens on every single run. As an enterprise runs more of its work through *autoregressors*, the gap between good allocation and bad allocation becomes a larger differentiator. Hence, the Allocator of knowledge grows more important with every step of AI adoption.
 `,
 };
 
