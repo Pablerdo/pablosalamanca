@@ -4,8 +4,13 @@ import pikesPeak from '../assets/photos/PikesPeak.png';
 import graduation from '../assets/photos/Graduation.jpg';
 import freshmanYear from '../assets/photos/FreshmanYear.jpg';
 import pabloAtNurburgring from '../assets/photos/PabloAtNurburgring.PNG';
+import interPositiveCliffBooth from '../assets/photos/InterPositiveCliffBoothPremiere.jpg';
 
 const photos = [
+  {
+    src: interPositiveCliffBooth,
+    caption: 'The InterPositive team at the TCL Chinese Theatre for The Further Mis-Adventures of Cliff Booth.',
+  },
   {
     src: pabloAndNing,
     caption: 'Ning and me at CVPR.',
