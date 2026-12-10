@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Home from './pages/Home';
 import Photos from './pages/Photos';
@@ -7,16 +7,17 @@ import BlogPost from './pages/BlogPost';
 
 function App() {
   return (
-      <HashRouter>
+      <BrowserRouter>
         <div className="wrapper">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/photos" element={<Photos />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>
-      </HashRouter>
+      </BrowserRouter>
   );
 }
 
