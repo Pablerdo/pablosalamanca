@@ -47,6 +47,8 @@ We can split this spectrum into four main points.
 
 The two ends of this spectrum have opposite properties. The key-value cache is exact and ephemeral: it holds what it was told, word for word (at this point, mostly), until the session ends. Model weights are lossy and durable: they keep a blurred compression of what they saw.
 
+Why am I even talking about training models? I do believe that the [reverse information paradox](https://snscratchpad.com/posts/reverse-information-paradox/) is dealt with by companies post-training and owning their checkpoints, for most business critical tasks. 
+
 Today, the movement of the knowledge across this continuum is not automated, nor monitored in any meaningful way. Skills are written and maintained haphazardly by engineers tired of writing the same prompt again, and fine-tuning is done very sparsely and manually (compared to how it will be done in the future) by teams trying to achieve a particular confidence on a very defined task.
 
 There exists a need for an **overarching process** which can **observe how knowledge is used across an enterprise, classify each piece according to its properties, and continuously route it to the right point on the continuum (and pull it back when it goes stale).**
@@ -63,9 +65,16 @@ This means that, on average, the 'volatility' of each bit of information increas
 
 Conversely, what allows the increase of the 'rate of work' is an ever larger amount of *autoregressors* doing work at the same time. Viewed this way, it stands to reason that there is a larger base upon which to amortize a given training run! Thus, viewed through the lens of the amount of knowledge reused per unit time, there should instead be a bias towards training!
 
-Instead, speed of work does not simplify the problem by pushing everything to one end of the spectrum. It pulls the two ends further apart. Facts get pushed harder into ephemeral context because they expire faster, while procedures get pulled harder into weights because they are executed far more often.
+None of the above two points are the full story. Instead, speed of work does not simplify the problem by pushing everything to one end of the spectrum. It pulls the two ends further apart. Facts get pushed harder into ephemeral context because they expire faster, while procedures get pulled harder into weights because they are executed far more often.
 
-The cost of putting a piece of knowledge in the wrong place scales directly with volume. A stale fact trained into weights now gets repeated across thousands of concurrent *autoregressors*, and a stable procedure left in context gets paid for in tokens on every single run. As an enterprise runs more of its work through *autoregressors*, the gap between good allocation and bad allocation becomes a larger differentiator. Hence, the Allocator of knowledge grows more important with every step of AI adoption.
+The cost of putting a piece of knowledge in the wrong place scales directly with volume. A stale fact trained into weights now gets repeated across thousands of concurrent *autoregressors*, and a stable procedure left in context gets paid for in tokens on every single run. As an enterprise runs more of its work through *autoregressors*, the gap between good allocation and bad allocation becomes a larger differentiator. 
+
+In short:
+
+1) The rate at which AI tools accrue context outside of employee's brains outpaces the human communication bandwidth. 
+2) The agentic message board will serve an important function in circumventing this bottleneck.
+3) The aforementioned message board solves a special case of a broader task, that of allocating each bit of enterprise knowledge to the right *autoregressor*, which may be done via a prompt/message, training run or anything in between.
+4) The categorization of each bit of information at scale will be an important function in the economy once humans are not aware of every single business process.
 `,
 };
 
