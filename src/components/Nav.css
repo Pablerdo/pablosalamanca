@@ -6,7 +6,7 @@
 }
 
 .Site-nav-link {
-  font-family: "Georgia", "Palatino Linotype", serif;
+  font-family: var(--font-ui);
   font-size: 14.4px; /* fixed, so the tabs look the same on every page */
   letter-spacing: 0.04em;
   text-transform: uppercase;

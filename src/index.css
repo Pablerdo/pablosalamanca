@@ -1,6 +1,23 @@
+:root {
+  /* The site's three fonts. Change them here. */
+  --font-body: "EB Garamond", Garamond, "Times New Roman", serif;    /* paragraphs */
+  --font-heading: "EB Garamond", Garamond, "Times New Roman", serif; /* titles */
+  --font-ui: "EB Garamond", Garamond, "Times New Roman", serif;      /* menu, buttons */
+  /* Garamond runs small. This scales it up about 10% (by lowercase letter
+     height) without touching every font size on the site. */
+  font-size-adjust: 0.45;
+}
+
+/* Keep other fonts (code, the editor, the IMDb badge) at their own size. */
+code,
+textarea,
+svg.App-imdb-icon {
+  font-size-adjust: none;
+}
+
 body {
   margin: 0;
-  font-family: "Cambria", "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+  font-family: var(--font-heading);
   font-size: 14.4px;
   font-weight: 500;
   background-color: #faf9f6;

@@ -33,7 +33,7 @@
 }
 
 .Photos-caption {
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   margin: 8px 0 0 0;
   color: #555;
   font-size: 1.2em;
@@ -74,7 +74,7 @@
 
 .Home-title {
   font-weight: 600;
-  font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
+  font-family: var(--font-heading);
   text-rendering: optimizeLegibility;
   color: #111;
   font-size: 2.4em;
@@ -83,7 +83,7 @@
 }
 
 .Home-text {
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   color: #222;
   font-size: 1.15em;
   line-height: 1.6;
@@ -146,7 +146,7 @@
   border: 1px solid #333;
   border-radius: 999px;
   color: #333;
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   font-size: 0.95em;
   text-decoration: none;
 }
@@ -189,7 +189,7 @@
 }
 
 .Home-list-title {
-  font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   color: #111;
   font-size: 1.5em;
@@ -202,7 +202,7 @@
 }
 
 .Home-item-title {
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   font-size: 1.05em;
   line-height: 1.35;
   color: #111;
@@ -210,7 +210,7 @@
 }
 
 .Home-item-meta {
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   font-size: 0.95em;
   line-height: 1.4;
   color: #666;
@@ -299,7 +299,7 @@
 }
 
 .Blog-date {
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   font-size: 1em;
   color: #777;
   letter-spacing: 0.02em;
@@ -318,7 +318,7 @@
 }
 
 .Blog-list-title {
-  font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   font-size: 1.7em;
   margin: 0 0 8px 0;
@@ -335,7 +335,7 @@
 
 .Blog-summary,
 .Blog-empty {
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   font-size: 1.2em;
   line-height: 1.6;
   color: #444;
@@ -343,7 +343,7 @@
 }
 
 .Blog-post-title {
-  font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
+  font-family: var(--font-heading);
   font-weight: 600;
   color: #111;
   font-size: 2.4em;
@@ -352,7 +352,7 @@
 }
 
 .Blog-post-body {
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   font-size: 1.2em;
   line-height: 1.75;
   color: #222;
@@ -369,7 +369,7 @@
 }
 
 .Blog-post-body h2 {
-  font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   font-size: 1.45em;
   color: #111;
@@ -395,7 +395,7 @@
 }
 
 .Blog-post-body .Blog-figure-title {
-  font-family: "Cambria", "Georgia", "Palatino Linotype", serif;
+  font-family: var(--font-heading);
   font-weight: 600;
   font-size: 1.05em;
   line-height: 1.3;
@@ -436,7 +436,7 @@
 .Blog-back-link {
   display: inline-block;
   margin-top: 25.6px;
-  font-family: "Georgia", "Palatino Linotype", serif;
+  font-family: var(--font-ui);
   font-size: 1em;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -486,7 +486,7 @@
   margin-bottom: 16px;
   background: #faf9f6;
   border-bottom: 1px solid #e4e0d8;
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
 }
 
 .Editor-badge {
@@ -555,7 +555,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   font-size: 0.85em;
   color: #6f6a62;
 }
@@ -578,7 +578,7 @@
   border-radius: 6px;
   background: #fff;
   color: #1a1a1a;
-  font-family: "Lora", "Cambria", "Georgia", serif;
+  font-family: var(--font-body);
   font-size: 15px;
 }
 
