@@ -1,11 +1,17 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Home from './pages/Home';
 import Photos from './pages/Photos';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
+import { preloadPhotos } from './photos';
 
 function App() {
+  useEffect(() => {
+    preloadPhotos();
+  }, []);
+
   return (
       <BrowserRouter>
         <div className="wrapper">
