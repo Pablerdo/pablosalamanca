@@ -132,12 +132,13 @@ export default function Home() {
                   <PictureAsPdfIcon fontSize="small" />
                   Resume
                 </ExternalLink>
-                <ExternalLink className="Scholar-button" href="https://scholar.google.com/citations?user=_OBxZAEAAAAJ&hl=en">
-                  <SchoolIcon fontSize="small" />
-                  Google Scholar
-                </ExternalLink>
+
+                <span className="Home-links-divider" aria-hidden="true" />
 
                 <div className="Home-icons">
+                  <ExternalLink className="App-icon-link" href="https://scholar.google.com/citations?user=_OBxZAEAAAAJ&hl=en" aria-label="Google Scholar">
+                    <SchoolIcon />
+                  </ExternalLink>
                   <ExternalLink className="App-icon-link" href="https://github.com/Pablerdo" aria-label="GitHub">
                     <GitHubIcon />
                   </ExternalLink>

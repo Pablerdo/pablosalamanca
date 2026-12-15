@@ -5,6 +5,14 @@
   padding: 22.4px 0 0 0;
 }
 
+.Site-nav-divider {
+  align-self: center;
+  width: 1px;
+  height: 15px; /* px, so it matches on every page */
+  margin-bottom: 4px;
+  background: #bdb7ab;
+}
+
 .Site-nav-link {
   font-family: var(--font-ui);
   font-size: 14.4px; /* fixed, so the tabs look the same on every page */
@@ -24,4 +32,11 @@
 .Site-nav-link.active {
   color: #111;
   border-bottom: 1px solid #111;
+}
+
+/* Small phones: tighten the spacing so all four items fit on one line. */
+@media (max-width: 420px) {
+  .Site-nav {
+    gap: 18px;
+  }
 }

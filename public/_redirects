@@ -1,0 +1,2 @@
+# Cloudflare Pages redirects. Keep /call in step with src/booking.js.
+/call https://calendar.app.google/erLdnZbmBG9yaj9s8 302

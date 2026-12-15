@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import './Nav.css';
 import { posts } from '../posts';
+import { bookingUrl } from '../booking';
 
 export default function Nav() {
   return (
@@ -15,6 +16,14 @@ export default function Nav() {
             <NavLink to="/blog" className={({ isActive }) => 'Site-nav-link' + (isActive ? ' active' : '')}>
               Blog
             </NavLink>
+        )}
+        {bookingUrl && (
+            <>
+              <span className="Site-nav-divider" aria-hidden="true" />
+              <a className="Site-nav-link" href={bookingUrl} target="_blank" rel="noreferrer">
+                Meet
+              </a>
+            </>
         )}
       </nav>
   );
