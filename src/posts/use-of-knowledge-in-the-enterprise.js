@@ -3,7 +3,7 @@ const post = {
   title: 'The Use of Knowledge in the Enterprise',
   date: '2026-12-09',
   summary:
-      'Agent-to-agent messaging and model fine-tuning sit on the same continuum. Enterprises will need an Allocator that routes each piece of knowledge to the right place on it.',
+      'Agent-to-agent messaging and model fine-tuning sit on the same continuum. ',
   body: `
 In the agentic era, collaboration with my colleagues has become a frustrating challenge. Strictly, collaboration becomes difficult once each person's *AI agent* has accrued enough 'context' such that human-to-human communication becomes too limited to transmit the relevant information.
 
@@ -13,26 +13,26 @@ In any case, what is an 'agent' anyways? Does this construct help us understand 
 
 Today (and for the foreseeable future), "AI agents" are a diverse and increasingly complex veneer over three different constituent pieces:
 
-1. A set of weights, *W*
-2. A key-value cache, *K*
+1. A set of model weights, *W* 
+2. A key-value cache, *K* (this is how the "context" is stored)
 3. The tool environment *E* that *W* and *K* find themselves in
 
 In order to stay as grounded as possible, let's define an *autoregressor* as the triple *A* = (*W*, *K*, *E*).
 
-The modern enterprise is filling up with *autoregressors,* some in very permissive environments like a developer's Macbook Pro, and others in very constrained ones, like a Slack application.
+The modern enterprise is filling up with *autoregressors,* some in very permissive environments like a developer's Macbook Pro with access to files and internal docs, and others in very constrained ones, like an agentic Slack application with strict permissioning.
 
 Given that most business problems are no longer intelligence-constrained, let us focus on the 'informational' content of the *autoregressors* only, instead of their 'intelligence'.
 
-There are two ways of instilling information into an *autoregressor*.
+There are two ways of instilling knowledge into an *autoregressor*.
 
 1. Modifying its KV cache (i.e. giving it context)
-2. Modifying its weights. (i.e model training)
+2. Modifying its weights (i.e model training)
 
-Available docs or tool calls belonging to the environment are only used after the *autoregressor* knows to look for them. This is typically done via an enterprise system prompt, or humans prompting to "search the docs". As such, let's focus away from the environment, and more towards the factors that allow it to load the right context from its environment.
+Fundamentally, the tool environment matters less than it seems: an *autoregressor* only looks around once something tells it to look, usually an enterprise system prompt or a human saying "search the docs", which then flows into the context/KV cache. What matters is what reaches it through the two channels above: its context and its weights.
 
-Thus, from the point of view of a given *autoregressor*, receiving a message from another *autoregressor* (i.e. "agent-to-agent communication"), and fine-tuning its weights are the same kind of act. Both inject information into it to improve its prior.
+A message from another autoregressor reaches it through the first channel; a fine-tune reaches it through the second. But from the autoregressor's point of view, they are the same kind of act: both inject information to improve its prior.
 
-Today, *autoregressors* mostly receive messages from humans (i.e. a prompt), but given that there are going to be order of magnitudes more *autoregressors* than humans, we can approximate most prompts to *autoregressors* as coming from other *autoregressors.*
+Today, *autoregressors* mostly receive messages from humans (i.e. a prompt), [but given that there are going to be order of magnitudes](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf) more *autoregressors* than humans, we can approximate most prompts to *autoregressors* as coming from other *autoregressors.*
 
 The place I am going with this, is that **"agent-to-agent messaging" and "model fine-tuning" sit on the same continuum**.
 
