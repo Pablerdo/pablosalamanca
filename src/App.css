@@ -389,6 +389,41 @@
   color: #7a2f2f;
 }
 
+/* Footnotes: the superscript number, and the list at the end of the post. */
+.Blog-post-body sup {
+  line-height: 0;
+}
+
+.Blog-post-body sup a {
+  text-decoration: none;
+  padding: 0 0.1em;
+}
+
+.Blog-post-body .footnotes {
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid #ddd;
+  font-size: 0.88em;
+  color: #444;
+}
+
+.Blog-post-body .footnotes ol {
+  padding-left: 1.4em;
+}
+
+.Blog-post-body .footnotes [data-footnote-backref] {
+  text-decoration: none;
+}
+
+.Blog-post-body .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .Blog-post-body blockquote {
   margin: 0 0 19.2px 0;
   padding-left: 16px;

@@ -1,6 +1,7 @@
 import noWhiteCollarJobsLost from './no-white-collar-jobs-lost';
 import useOfKnowledgeInTheEnterprise from './use-of-knowledge-in-the-enterprise';
-import { marked } from 'marked';
+import { Marked } from 'marked';
+import markedFootnote from 'marked-footnote';
 import { withFigures } from './figures';
 
 // To add a post: create a file in this folder that exports
@@ -34,6 +35,11 @@ export function formatDate(isoDate) {
 }
 
 // Markdown body -> HTML, with {{figure:...}} markers swapped for their figures.
-export function renderBody(markdown) {
-  return marked.parse(withFigures(markdown.trim()));
+// Footnotes: write "text.[^1]" in the body and "[^1]: The note." on its own
+// line anywhere (usually at the end). They are numbered in order of use and
+// listed at the bottom of the post.
+const markdown = new Marked().use(markedFootnote());
+
+export function renderBody(body) {
+  return markdown.parse(withFigures(body.trim()));
 }

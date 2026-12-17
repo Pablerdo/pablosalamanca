@@ -32,7 +32,7 @@ Fundamentally, the tool environment matters less than it seems: an *autoregresso
 
 A message from another autoregressor reaches it through the first channel; a fine-tune reaches it through the second. But from the autoregressor's point of view, they are the same kind of act: both inject information to improve its prior.
 
-Today, *autoregressors* mostly receive messages from humans (i.e. a prompt), [but given that there are going to be order of magnitudes](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf) more *autoregressors* than humans, we can approximate most prompts to *autoregressors* as coming from other *autoregressors.*
+Today, *autoregressors* mostly receive messages from humans (i.e. a prompt), [but given that there are going to be order of magnitudes](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf) [^1] more *autoregressors* than humans, we can approximate most prompts to *autoregressors* as coming from other *autoregressors.*
 
 The place I am going with this, is that **"agent-to-agent messaging" and "model fine-tuning" sit on the same continuum**.
 
@@ -75,6 +75,8 @@ In short:
 2) The agentic message board will serve an important function in circumventing this bottleneck.
 3) The aforementioned message board solves a special case of a broader task, that of allocating each bit of enterprise knowledge to the right *autoregressor*, which may be done via a prompt/message, training run or anything in between.
 4) The categorization of each bit of information at scale will be an important function in the economy once humans are not aware of every single business process.
+
+[^1]: Anthropic's report came out seven days after I finished writing this, but I added it as it makes this point very clear. See page 6 of the report.
 `,
 };
 
