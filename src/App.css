@@ -187,9 +187,6 @@
 }
 
 .Home-bottom {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5em;
   margin-top: 1.8em;
   padding-top: 1.4em;
   border-top: 1px solid #ddd;
@@ -202,6 +199,12 @@
   font-size: 1.5em;
   line-height: 1.2;
   margin: 0 0 0.5em 0;
+}
+
+.Home-list-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.5em;
 }
 
 .Home-list-item {
@@ -281,9 +284,8 @@
     margin-top: 0;
   }
 
-  .Home-bottom {
+  .Home-list-items {
     grid-template-columns: 1fr;
-    gap: 1.2em;
   }
 }
 

@@ -9,29 +9,22 @@ import arduinoLogo from '../assets/arduino_logo.png';
 import hacksterLogo from '../assets/hackster_logo.png';
 import Nav from '../components/Nav';
 
-const papers = [
+// Newest first. Papers are dated by their conference.
+const news = [
   {
     title: 'ID-V2V: Identity-Preserving Video Restylization',
     href: 'https://arxiv.org/abs/2607.22830',
     meta: 'Y. Xu, M. He, P. Salamanca, L. Ma, Y. Kant, E. Steven, P. Debevec, N. Yu — SIGGRAPH Asia 2026',
   },
   {
-    title: 'DiffHDR: Re-Exposing LDR Videos with Video Diffusion Models',
-    href: 'https://arxiv.org/abs/2604.06161',
-    meta: 'Z. Yu, L. Ma, M. He, L. Isikdogan, Y. Xu, D. Smirnov, P. Salamanca, D. Mi, et al. — ECCV 2026',
-  },
-  {
-    title: 'Vista4D: Video Reshooting with 4D Point Clouds',
-    href: 'https://arxiv.org/abs/2604.21915',
-    meta: 'K.H. Lin, Z. Liu, P. Salamanca, Y. Kant, R. Burgert, Y. Xu, K. Namekata, Y. Zhao, et al. — CVPR 2026',
-  },
-];
-
-const press = [
-  {
     title: 'Future-Gen 2026: The 10 Names Shaping AI Filmmaking',
     href: 'https://thelaglobe.com/future-gen-2026',
     meta: 'The LA Globe — November 2026',
+  },
+  {
+    title: 'DiffHDR: Re-Exposing LDR Videos with Video Diffusion Models',
+    href: 'https://arxiv.org/abs/2604.06161',
+    meta: 'Z. Yu, L. Ma, M. He, L. Isikdogan, Y. Xu, D. Smirnov, P. Salamanca, D. Mi, et al. — ECCV 2026',
   },
   {
     title: 'Interview on Planeta Infinita',
@@ -58,6 +51,11 @@ const press = [
       },
     ],
   },
+  {
+    title: 'Vista4D: Video Reshooting with 4D Point Clouds',
+    href: 'https://arxiv.org/abs/2604.21915',
+    meta: 'K.H. Lin, Z. Liu, P. Salamanca, Y. Kant, R. Burgert, Y. Xu, K. Namekata, Y. Zhao, et al. — CVPR 2026',
+  },
 ];
 
 function ExternalLink({ href, className = 'Bio-inline-link', children, ...rest }) {
@@ -68,35 +66,48 @@ function ExternalLink({ href, className = 'Bio-inline-link', children, ...rest }
   );
 }
 
+function Item({ item }) {
+  return (
+      <div className="Home-list-item">
+        <p className="Home-item-title">
+          <ExternalLink href={item.href}>{item.title}</ExternalLink>
+        </p>
+        {item.thumbs && (
+            <div className="Home-thumbs">
+              {item.thumbs.map((thumb) => (
+                  <ExternalLink className="Home-thumb" href={thumb.href} key={thumb.src}>
+                    <img src={thumb.src} alt={thumb.alt} />
+                  </ExternalLink>
+              ))}
+            </div>
+        )}
+        <p className="Home-item-meta">
+          {item.meta}
+          {item.links?.map((link) => (
+              <span key={link.href}>
+                {' · '}
+                <ExternalLink className="Home-item-meta-link" href={link.href}>{link.label}</ExternalLink>
+              </span>
+          ))}
+        </p>
+      </div>
+  );
+}
+
+// Newest first: the first half down the left column, the rest down the right.
 function ItemList({ title, items }) {
+  const half = Math.ceil(items.length / 2);
+  const columns = [items.slice(0, half), items.slice(half)];
   return (
       <section className="Home-list">
         <h2 className="Home-list-title">{title}</h2>
-        {items.map((item) => (
-            <div className="Home-list-item" key={item.href}>
-              <p className="Home-item-title">
-                <ExternalLink href={item.href}>{item.title}</ExternalLink>
-              </p>
-              {item.thumbs && (
-                  <div className="Home-thumbs">
-                    {item.thumbs.map((thumb) => (
-                        <ExternalLink className="Home-thumb" href={thumb.href} key={thumb.src}>
-                          <img src={thumb.src} alt={thumb.alt} />
-                        </ExternalLink>
-                    ))}
-                  </div>
-              )}
-              <p className="Home-item-meta">
-                {item.meta}
-                {item.links?.map((link) => (
-                    <span key={link.href}>
-                      {' · '}
-                      <ExternalLink className="Home-item-meta-link" href={link.href}>{link.label}</ExternalLink>
-                    </span>
-                ))}
-              </p>
-            </div>
-        ))}
+        <div className="Home-list-items">
+          {columns.map((column, i) => (
+              <div className="Home-list-column" key={i}>
+                {column.map((item) => <Item item={item} key={item.href} />)}
+              </div>
+          ))}
+        </div>
       </section>
   );
 }
@@ -173,8 +184,7 @@ export default function Home() {
           </div>
 
           <div className="Home-bottom">
-            <ItemList title="Papers" items={papers} />
-            <ItemList title="Press" items={press} />
+            <ItemList title="News" items={news} />
           </div>
         </main>
       </div>
